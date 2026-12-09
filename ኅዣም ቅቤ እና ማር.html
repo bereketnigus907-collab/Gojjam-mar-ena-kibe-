@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="am/en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ጎዣም ቅቤ እና ማር አከፋፋይ </title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f5f5;
+    color:#333;
+}
+
+header{
+    background:#d4a017;
+    color:white;
+    text-align:center;
+    padding:50px 20px;
+}
+
+header h1{
+    font-size:40px;
+}
+
+header p{
+    margin-top:10px;
+}
+
+nav{
+    background:#8b5a2b;
+    text-align:center;
+    padding:15px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:10px;
+    font-weight:bold;
+}
+
+nav select{
+    padding:8px;
+    border:none;
+    border-radius:5px;
+    margin-left:10px;
+}
+
+.hero{
+    text-align:center;
+    padding:60px 20px;
+    background:white;
+}
+
+.hero h2{
+    color:#8b5a2b;
+    margin-bottom:15px;
+}
+
+.card{
+    background:white;
+    width:90%;
+    max-width:900px;
+    margin:20px auto;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card h2{
+    color:#8b5a2b;
+    margin-bottom:15px;
+}
+
+.product{
+    background:#fff8e1;
+    border-left:5px solid #d4a017;
+    padding:15px;
+    margin-bottom:10px;
+    border-radius:8px;
+}
+
+.contact-btn{
+    background:#d4a017;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.contact-btn:hover{
+    background:#b8860b;
+}
+
+footer{
+    background:#8b5a2b;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>ጎዣም ቅቤ እና ማር </h1>
+    <p id="headerText">
+        የጎጃም ንፁህ ማር እና ቅቤ ለመላው ኢትዮጵያ
+    </p>
+</header>
+
+<nav>
+    <a href="#home">🏠 Home</a>
+    <a href="#about">ስለ እኛ</a>
+    <a href="#products">ምርቶች</a>
+    <a href="#contact">አድራሻ</a>
+
+    <select id="language">
+        <option value="am">አማርኛ</option>
+        <option value="en">English</option>
+    </select>
+</nav>
+
+<section class="hero" id="home">
+    <h2 id="heroTitle">ተፈጥሯዊ ጥራት ያለው ማር እና ቅቤ</h2>
+    <p id="heroText">ከጎጃም በቀጥታ ወደ እርስዎ</p>
+</section>
+
+<div class="card" id="about">
+    <h2>ስለ እኛ</h2>
+
+    <p>
+        ተፈጥሮዊ ለዛውን የጠበቀ ንፁህ
+        ማር እና ቅቤ በተመጣጣኝ ዋጋ
+        ለደንበኞቻችን እናቀርባለን።
+    </p>
+</div>
+
+<div class="card" id="products">
+
+    <h2>ምርቶቻችን</h2>
+
+    <div class="product">
+        🍯 1 ኪሎ ማር - 800 ብር
+    </div>
+
+    <div class="product">
+        🍯 2 ኪሎ ማር - 1500 ብር
+    </div>
+
+    <div class="product">
+        🧈 1 ኪሎ ቅቤ - 1200 ብር
+    </div>
+
+    <div class="product">
+        🧈 2 ኪሎ ቅቤ - 2300 ብር
+    </div>
+</div>
+ማሳሰቢያ የዋጋ ተመኑ ቋሚ አለመሆን በትህትና እናሳውቃለን 
+
+</div>
+
+<div class="card" id="contact">
+
+    <h2>አድራሻ</h2>
+
+    <p>
+        <strong>ስልክ:</strong>
+        <br><br>
+
+        <a href="tel:+251986925374">
+            📞 +251 986 925374
+        </a>
+
+        <br><br>
+
+        <a href="tel:+25180538003">
+            📞 +251 805 38003
+        </a>
+    </p>
+
+    <br>
+
+    <p>
+        <strong>ኢሜይል:</strong>
+        <br><br>
+
+        <a href="mailto:bereketnigus907@gmail.com">
+            📧 bereketnigus907@gmail.com
+        </a>
+    </p>
+
+    <br>
+
+    <p>
+        <strong>አድራሻ:</strong>
+        Addis Ababa, Ethiopia
+    </p>
+
+    <br>
+
+    <a href="tel:+251986925374">
+        <button class="contact-btn">
+            አሁኑኑ ይደውሉ
+        </button>
+    </a>
+
+</div>
+
+<footer>
+    © 2019 Gojjam kibe Ena mar | All Rights Reserved
+</footer>
+
+<script>
+
+document.getElementById("language").addEventListener("change", function(){
+
+    if(this.value === "en"){
+
+        document.getElementById("headerText").innerHTML =
+        "Pure Honey and Butter from Gojjam for All Ethiopia";
+
+        document.getElementById("heroTitle").innerHTML =
+        "Natural High Quality Honey and Butter";
+
+        document.getElementById("heroText").innerHTML =
+        "Directly from Gojjam to You";
+
+    } else {
+
+        document.getElementById("headerText").innerHTML =
+        "የጎጃም ንፁህ ማር እና ቅቤ ለመላው ኢትዮጵያ";
+
+        document.getElementById("heroTitle").innerHTML =
+        "ተፈጥሯዊ ጥራት ያለው ማር እና ቅቤ";
+
+        document.getElementById("heroText").innerHTML =
+        "ከጎጃም በቀጥታ ወደ እርስዎ";
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+

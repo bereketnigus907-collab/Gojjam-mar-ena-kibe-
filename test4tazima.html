@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asbeza Market | Fresh Groceries & Pantry Essentials in Addis Ababa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #faf9f6;
+      color: #1c1917;
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+  <!-- Top Promo Banner -->
+  <div class="bg-emerald-900 text-emerald-50 text-xs sm:text-sm py-2 px-4 text-center font-medium">
+    🚚 Free Same-Day Delivery in Addis Ababa on orders over <span class="font-bold text-amber-300">2,000 ETB</span> • Pay easily with Telebirr, CBE Birr & Bank Transfer
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-emerald-700 flex items-center justify-center text-white font-extrabold text-xl shadow-sm">
+          A
+        </div>
+        <div>
+          <span class="text-xl font-extrabold tracking-tight text-emerald-950 block leading-none">Asbeza Market</span>
+          <span class="text-[11px] font-medium text-amber-700 tracking-wide uppercase">Addis Ababa • Fresh Daily</span>
+        </div>
+      </a>
+
+      <!-- Search Bar (Desktop) -->
+      <div class="hidden md:flex flex-1 max-w-md relative">
+        <input
+          type="text"
+          id="desktopSearch"
+          oninput="handleSearch(this.value)"
+          placeholder="Search teff, berbere, cooking oil, onions..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-full bg-stone-100 border border-transparent focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 text-sm outline-none transition"
+        />
+        <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3">
+        <a href="#catalog" class="hidden sm:inline-block text-sm font-semibold text-stone-600 hover:text-emerald-700 px-3 py-2">Shop</a>
+        <a href="#how-it-works" class="hidden lg:inline-block text-sm font-semibold text-stone-600 hover:text-emerald-700 px-3 py-2">How It Works</a>
+        <button
+          onclick="toggleCart(true)"
+          class="relative flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-full text-sm font-semibold shadow-sm transition active:scale-95"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span>Basket</span>
+          <span id="cartCountBadge" class="bg-amber-400 text-emerald-950 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Bar -->
+    <div class="md:hidden px-4 pb-3">
+      <div class="relative">
+        <input
+          type="text"
+          id="mobileSearch"
+          oninput="handleSearch(this.value)"
+          placeholder="Search groceries (e.g., Teff, Shiro, Oil)..."
+          class="w-full pl-9 pr-4 py-2 rounded-full bg-stone-100 text-sm outline-none focus:bg-white focus:border-emerald-600 border border-transparent"
+        />
+        <svg class="w-4 h-4 text-stone-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 grid lg:grid-cols-2 gap-10 items-center">
+      <div class="space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-800/80 border border-emerald-600/50 text-amber-300 text-xs font-semibold">
+          <span>🇪🇹</span> Your Neighborhood Digital Asbeza Store
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          Your Monthly & Weekly <span class="text-amber-300">Asbeza</span>, Delivered Fresh to Your Door.
+        </h1>
+        <p class="text-emerald-100 text-base sm:text-lg max-w-xl leading-relaxed">
+          Skip the crowded market traffic. Order quality Magna Teff, pure spices, cooking oils, and farm-fresh vegetables online and pay seamlessly with <strong>Telebirr</strong>, <strong>CBE Birr</strong>, or <strong>Bank Transfer</strong>.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="#catalog" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold px-6 py-3.5 rounded-full text-sm sm:text-base shadow-lg transition">
+            Start Shopping Now
+          </a>
+          <button onclick="addStarterBundle()" class="bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-5 py-3.5 rounded-full text-sm sm:text-base transition">
+            + Add Family Starter Bundle
+          </button>
+        </div>
+
+        <!-- Accepted Payment Badges -->
+        <div class="pt-4 border-t border-emerald-800/80">
+          <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold mb-2.5">Accepted Payment Methods</p>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-3 py-1.5 rounded-lg bg-white text-sky-700 font-extrabold text-xs shadow-sm flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-sky-500"></span> Telebirr
+            </span>
+            <span class="px-3 py-1.5 rounded-lg bg-white text-purple-800 font-extrabold text-xs shadow-sm flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-purple-600"></span> CBE Birr
+            </span>
+            <span class="px-3 py-1.5 rounded-lg bg-white text-emerald-900 font-extrabold text-xs shadow-sm flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span> Bank Transfer (CBE / Abyssinia / Awash)
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature Highlights Card -->
+      <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex items-center justify-between border-b border-white/15 pb-4">
+          <div>
+            <p class="text-xs text-amber-300 font-semibold uppercase">Today's Market Status</p>
+            <h2 class="text-xl font-bold">Open for Same-Day Delivery</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-semibold">
+            ● 8:00 AM – 8:00 PM
+          </span>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="bg-emerald-950/50 p-4 rounded-2xl border border-white/10">
+            <div class="text-2xl mb-1">🌾</div>
+            <h3 class="font-bold text-sm">Cleaned & Sorted Grains</h3>
+            <p class="text-xs text-emerald-200 mt-1">Ada'a White Teff, Red Teff, and lentils weighed accurately.</p>
+          </div>
+          <div class="bg-emerald-950/50 p-4 rounded-2xl border border-white/10">
+            <div class="text-2xl mb-1">🌶️</div>
+            <h3 class="font-bold text-sm">Authentic Home Spices</h3>
+            <p class="text-xs text-emerald-200 mt-1">Sun-dried Berbere, Mitten Shiro, and Korerima packed fresh.</p>
+          </div>
+          <div class="bg-emerald-950/50 p-4 rounded-2xl border border-white/10">
+            <div class="text-2xl mb-1">🥬</div>
+            <h3 class="font-bold text-sm">Morning Farm Produce</h3>
+            <p class="text-xs text-emerald-200 mt-1">Red onions, tomatoes, garlic, and potatoes hand-picked daily.</p>
+          </div>
+          <div class="bg-emerald-950/50 p-4 rounded-2xl border border-white/10">
+            <div class="text-2xl mb-1">📲</div>
+            <h3 class="font-bold text-sm">Instant Digital Checkout</h3>
+            <p class="text-xs text-emerald-200 mt-1">Pay via Telebirr, CBE Birr, or direct bank transfer in seconds.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Product Catalog -->
+  <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900">Shop Asbeza Essentials</h2>
+        <p class="text-stone-500 text-sm mt-1">Select your items and adjust quantities directly in your basket.</p>
+      </div>
+      <!-- Category Pills -->
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-stone-200">
+      <div class="text-4xl mb-3">🔍</div>
+      <h3 class="text-lg font-bold text-stone-800">No items matched your search</h3>
+      <p class="text-sm text-stone-500 mt-1">Try searching for "Teff", "Oil", "Berbere", or reset filters.</p>
+      <button onclick="resetFilters()" class="mt-4 px-5 py-2 rounded-full bg-emerald-700 text-white text-sm font-semibold">Show All Groceries</button>
+    </div>
+  </main>
+
+  <!-- How It Works Section -->
+  <section id="how-it-works" class="bg-stone-100 border-y border-stone-200 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900">How Ordering Works</h2>
+        <p class="text-stone-600 text-sm mt-2">Simple, transparent shopping built for Ethiopian households.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+          <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-800 font-extrabold flex items-center justify-center mb-4">1</div>
+          <h3 class="font-bold text-lg text-stone-900">Fill Your Asbeza Basket</h3>
+          <p class="text-sm text-stone-600 mt-2">Choose grains, oils, spices, and fresh produce with clear ETB pricing per kilo, liter, or pack.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+          <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-800 font-extrabold flex items-center justify-center mb-4">2</div>
+          <h3 class="font-bold text-lg text-stone-900">Pay via Telebirr, CBE Birr, or Bank</h3>
+          <p class="text-sm text-stone-600 mt-2">Select your preferred payment method at checkout, transfer the total, and enter your transaction reference ID.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
+          <div class="w-10 h-10 rounded-full bg-sky-100 text-sky-800 font-extrabold flex items-center justify-center mb-4">3</div>
+          <h3 class="font-bold text-lg text-stone-900">Fast Delivery to Your Sub-City</h3>
+          <p class="text-sm text-stone-600 mt-2">Our delivery team calls upon arrival in Bole, CMC, Yeka, Kazanchis, Sarbet, and across Addis Ababa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-emerald-950 text-emerald-200 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-2 text-white font-extrabold text-xl mb-3">
+          <span class="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-sm">A</span>
+          Asbeza Market
+        </div>
+        <p class="text-xs text-emerald-300 leading-relaxed">
+          Fresh, reliable household grocery delivery in Addis Ababa. Quality products, fair prices, and convenient mobile & bank payments.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm mb-3">Delivery Areas</h4>
+        <ul class="text-xs space-y-2 text-emerald-300">
+          <li>Bole & Gerji</li>
+          <li>CMC, Ayat & Summit</li>
+          <li>Kazanchis & Yeka</li>
+          <li>Sarbet, Bisrate Gabriel & Old Airport</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm mb-3">Payment Accounts</h4>
+        <ul class="text-xs space-y-2 text-emerald-300">
+          <li><strong>Telebirr:</strong> 0911-00-00-00 (Asbeza Market)</li>
+          <li><strong>CBE Birr:</strong> 0911-00-00-00</li>
+          <li><strong>CBE Bank:</strong> 1000123456789</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm mb-3">Customer Support</h4>
+        <p class="text-xs text-emerald-300">Need help with a bulk order or custom item?</p>
+        <p class="text-sm font-bold text-amber-300 mt-2">📞 +251 911 000 000</p>
+        <p class="text-xs text-emerald-400 mt-1">Bole Sub-City, Addis Ababa, Ethiopia</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Shopping Cart & Checkout Drawer -->
+  <div id="cartOverlay" onclick="toggleCart(false)" class="fixed inset-0 bg-stone-950/60 backdrop-blur-xs z-40 hidden transition-opacity"></div>
+
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="px-6 py-4 border-b border-stone-200 flex items-center justify-between bg-stone-50">
+      <div>
+        <h2 class="text-lg font-extrabold text-stone-900">Your Asbeza Basket</h2>
+        <p id="freeDeliveryProgress" class="text-xs text-emerald-700 font-medium">Add 2,000 ETB for Free Delivery</p>
+      </div>
+      <button onclick="toggleCart(false)" class="p-2 rounded-full hover:bg-stone-200 text-stone-600">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Scrollable Drawer Content -->
+    <div class="flex-1 overflow-y-auto p-6 space-y-6">
+      <!-- Cart Items List -->
+      <div id="cartItemsContainer" class="space-y-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Checkout Form (Shown when cart has items) -->
+      <div id="checkoutSection" class="hidden space-y-5 pt-4 border-t border-stone-200">
+        <h3 class="font-extrabold text-stone-900 text-base">Delivery & Payment Details</h3>
+
+        <!-- Customer Info -->
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Full Name *</label>
+            <input type="text" id="custName" placeholder="e.g., Abebe Kebede" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm focus:border-emerald-600 outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Phone Number *</label>
+              <input type="tel" id="custPhone" placeholder="0911..." class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm focus:border-emerald-600 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Sub-City / Area</label>
+              <select id="custArea" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm focus:border-emerald-600 outline-none bg-white">
+                <option value="Bole">Bole</option>
+                <option value="CMC / Ayat">CMC / Ayat</option>
+                <option value="Yeka / Kazanchis">Yeka / Kazanchis</option>
+                <option value="Gerji">Gerji</option>
+                <option value="Sarbet / Bisrate Gabriel">Sarbet / Bisrate Gabriel</option>
+                <option value="Lideta / Mexico">Lideta / Mexico</option>
+                <option value="Other Addis Ababa">Other Addis Ababa</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Specific Landmark / House No.</label>
+            <input type="text" id="custLandmark" placeholder="e.g., Near Edna Mall, Apt 4B" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm focus:border-emerald-600 outline-none" />
+          </div>
+        </div>
+
+        <!-- Payment Method Selector -->
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-2">Choose Payment Method *</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="selectPayment('telebirr')" id="payBtn-telebirr" class="pay-option border-2 border-sky-600 bg-sky-50 text-sky-900 rounded-xl p-2.5 text-center transition">
+              <div class="font-extrabold text-xs">Telebirr</div>
+              <div class="text-[10px] text-sky-700 mt-0.5">Instant Mobile</div>
+            </button>
+            <button type="button" onclick="selectPayment('cbebirr')" id="payBtn-cbebirr" class="pay-option border border-stone-200 bg-white text-stone-700 rounded-xl p-2.5 text-center transition">
+              <div class="font-extrabold text-xs">CBE Birr</div>
+              <div class="text-[10px] text-stone-500 mt-0.5">Wallet / USSD</div>
+            </button>
+            <button type="button" onclick="selectPayment('bank')" id="payBtn-bank" class="pay-option border border-stone-200 bg-white text-stone-700 rounded-xl p-2.5 text-center transition">
+              <div class="font-extrabold text-xs">Bank Transfer</div>
+              <div class="text-[10px] text-stone-500 mt-0.5">CBE / BOA / Awash</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Payment Instructions Box -->
+        <div id="paymentDetailsBox" class="p-4 rounded-2xl bg-sky-50 border border-sky-200 text-xs space-y-2">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Transaction Reference ID -->
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Transaction Reference / Receipt ID *</label>
+          <input type="text" id="txRef" placeholder="e.g., FT26344XXXXX or Telebirr Ref" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm focus:border-emerald-600 outline-none uppercase" />
+          <p class="text-[11px] text-stone-500 mt-1">Paste the confirmation ID from your SMS or banking app.</p>
+        </div>
+      </div>
+
+      <!-- Order Success Receipt -->
+      <div id="orderSuccessBox" class="hidden text-center py-6 space-y-4">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-3xl">✓</div>
+        <h3 class="text-xl font-extrabold text-stone-900">Order Confirmed!</h3>
+        <p class="text-sm text-stone-600">Thank you for shopping with <strong>Asbeza Market</strong>. We are preparing your groceries now.</p>
+        <div id="receiptSummary" class="bg-stone-50 border border-stone-200 rounded-2xl p-4 text-left text-xs space-y-1.5"></div>
+        <button onclick="resetOrder()" class="w-full py-3 rounded-full bg-emerald-700 text-white font-bold text-sm">Continue Shopping</button>
+      </div>
+    </div>
+
+    <!-- Drawer Footer Totals -->
+    <div id="cartFooter" class="hidden p-6 border-t border-stone-200 bg-stone-50 space-y-3">
+      <div class="space-y-1 text-sm">
+        <div class="flex justify-between text-stone-600">
+          <span>Subtotal</span>
+          <span id="subtotalText" class="font-semibold">0 ETB</span>
+        </div>
+        <div class="flex justify-between text-stone-600">
+          <span>Addis Ababa Delivery</span>
+          <span id="deliveryFeeText" class="font-semibold">150 ETB</span>
+        </div>
+        <div class="flex justify-between text-base font-extrabold text-stone-900 pt-2 border-t border-stone-200">
+          <span>Total to Pay</span>
+          <span id="grandTotalText" class="text-emerald-800">0 ETB</span>
+        </div>
+      </div>
+      <button onclick="submitOrder()" class="w-full py-3.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-md transition active:scale-98">
+        Confirm Order & Payment
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-stone-900 text-white px-5 py-2.5 rounded-full text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity z-50">
+    Added to basket
+  </div>
+
+  <script>
+    // Product Catalog Data (Priced in ETB)
+    const products = [
+      { id: 1, name: "Ada'a White Magna Teff", category: "Grains & Flour", unit: "5 kg", price: 680, emoji: "🌾", badge: "Best Seller" },
+      { id: 2, name: "Red Teff (Key Teff)", category: "Grains & Flour", unit: "5 kg", price: 590, emoji: "🌾", badge: "" },
+      { id: 3, name: "Pure Sun-Dried Berbere", category: "Spices & Shiro", unit: "1 kg", price: 650, emoji: "🌶️", badge: "Homemade" },
+      { id: 4, name: "Mitten Shiro Powder", category: "Spices & Shiro", unit: "1 kg", price: 420, emoji: "🍲", badge: "Popular" },
+      { id: 5, name: "Pure Sunflower Cooking Oil", category: "Oils & Dairy", unit: "5 Liters", price: 1150, emoji: "🌻", badge: "Family Pack" },
+      { id: 6, name: "Fresh Red Onions", category: "Fresh Produce", unit: "2 kg", price: 190, emoji: "🧅", badge: "Farm Fresh" },
+      { id: 7, name: "Ripe Roma Tomatoes", category: "Fresh Produce", unit: "2 kg", price: 160, emoji: "🍅", badge: "" },
+      { id: 8, name: "Pure Highland White Honey", category: "Oils & Dairy", unit: "500 g", price: 550, emoji: "🍯", badge: "Organic" },
+      { id: 9, name: "Traditional Difo Dabo", category: "Bakery & Coffee", unit: "1 Loaf", price: 140, emoji: "🍞", badge: "Baked Today" },
+      { id: 10, name: "Roasted Yirgacheffe Coffee", category: "Bakery & Coffee", unit: "500 g", price: 480, emoji: "☕", badge: "100% Arabica" },
+      { id: 11, name: "Farm Fresh Eggs (Tray)", category: "Oils & Dairy", unit: "30 Eggs", price: 490, emoji: "🥚", badge: "" },
+      { id: 12, name: "Laundry Detergent Powder", category: "Household", unit: "2 kg", price: 380, emoji: "🧼", badge: "" }
+    ];
+
+    const categories = ["All", "Grains & Flour", "Spices & Shiro", "Fresh Produce", "Oils & Dairy", "Bakery & Coffee", "Household"];
+
+    let activeCategory = "All";
+    let searchQuery = "";
+    let cart = [];
+    let selectedPayment = "telebirr";
+
+    // Initialize UI
+    function init() {
+      renderCategories();
+      renderProducts();
+      renderCart();
+      selectPayment("telebirr");
+    }
+
+    function renderCategories() {
+      const container = document.getElementById("categoryTabs");
+      container.innerHTML = categories.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            onclick="setCategory('${cat}')"
+            class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition ${
+              isActive
+                ? "bg-emerald-700 text-white shadow-xs"
+                : "bg-white text-stone-600 border border-stone-200 hover:border-emerald-600"
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.toLowerCase().trim();
+      document.getElementById("desktopSearch").value = val;
+      document.getElementById("mobileSearch").value = val;
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeCategory = "All";
+      searchQuery = "";
+      document.getElementById("desktopSearch").value = "";
+      document.getElementById("mobileSearch").value = "";
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const empty = document.getElementById("emptyState");
+
+      const filtered = products.filter(p => {
+        const matchesCat = activeCategory === "All" || p.category === activeCategory;
+        const matchesSearch = p.name.toLowerCase().includes(searchQuery) || p.category.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.innerHTML = filtered.map(product => {
+        const inCart = cart.find(item => item.id === product.id);
+        return `
+          <div class="bg-white rounded-2xl border border-stone-200/90 p-5 flex flex-col justify-between hover:shadow-md transition group">
+            <div>
+              <div class="flex items-start justify-between mb-3">
+                <span class="text-4xl bg-stone-50 w-14 h-14 rounded-2xl flex items-center justify-center border border-stone-100 group-hover:scale-105 transition">
+                  ${product.emoji}
+                </span>
+                ${product.badge ? `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">${product.badge}</span>` : ""}
+              </div>
+              <span class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wide">${product.category}</span>
+              <h3 class="font-bold text-stone-900 text-base mt-0.5">${product.name}</h3>
+              <p class="text-xs text-stone-500 mt-1">Pack size: <span class="font-semibold text-stone-700">${product.unit}</span></p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between">
+              <div>
+                <span class="text-lg font-extrabold text-stone-900">${product.price.toLocaleString()}</span>
+                <span class="text-xs font-bold text-stone-500">ETB</span>
+              </div>
+
+              ${
+                inCart
+                  ? `<div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 rounded-full px-2 py-1">
+                      <button onclick="updateQty(${product.id}, -1)" class="w-6 h-6 rounded-full bg-white text-emerald-800 font-bold text-sm shadow-2xs hover:bg-emerald-100">-</button>
+                      <span class="text-xs font-extrabold text-emerald-950 min-w-[16px] text-center">${inCart.qty}</span>
+                      <button onclick="updateQty(${product.id}, 1)" class="w-6 h-6 rounded-full bg-emerald-700 text-white font-bold text-sm hover:bg-emerald-800">+</button>
+                    </div>`
+                  : `<button onclick="addToCart(${product.id})" class="px-4 py-2 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition active:scale-95">
+                      + Add
+                    </button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addToCart(id) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        const prod = products.find(p => p.id === id);
+        cart.push({ ...prod, qty: 1 });
+      }
+      renderProducts();
+      renderCart();
+      showToast("Added to your Asbeza basket");
+    }
+
+    function addStarterBundle() {
+      [1, 3, 5, 6].forEach(id => {
+        const existing = cart.find(item => item.id === id);
+        if (!existing) {
+          const prod = products.find(p => p.id === id);
+          cart.push({ ...prod, qty: 1 });
+        }
+      });
+      renderProducts();
+      renderCart();
+      toggleCart(true);
+    }
+
+    function updateQty(id, delta) {
+      const idx = cart.findIndex(item => item.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      renderProducts();
+      renderCart();
+    }
+
+    function renderCart() {
+      const countBadge = document.getElementById("cartCountBadge");
+      const itemsContainer = document.getElementById("cartItemsContainer");
+      const checkoutSection = document.getElementById("checkoutSection");
+      const cartFooter = document.getElementById("cartFooter");
+      const progressText = document.getElementById("freeDeliveryProgress");
+      const successBox = document.getElementById("orderSuccessBox");
+
+      successBox.classList.add("hidden");
+
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      countBadge.textContent = totalItems;
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `
+          <div class="text-center py-12">
+            <div class="text-4xl mb-3">🧺</div>
+            <h3 class="font-bold text-stone-800">Your basket is empty</h3>
+            <p class="text-xs text-stone-500 mt-1">Add teff, spices, oils, or fresh vegetables to begin.</p>
+          </div>
+        `;
+        checkoutSection.classList.add("hidden");
+        cartFooter.classList.add("hidden");
+        progressText.textContent = "Free delivery on orders over 2,000 ETB";
+        return;
+      }
+
+      checkoutSection.classList.remove("hidden");
+      cartFooter.classList.remove("hidden");
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const deliveryFee = subtotal >= 2000 ? 0 : 150;
+      const grandTotal = subtotal + deliveryFee;
+
+      if (deliveryFee === 0) {
+        progressText.textContent = "🎉 You unlocked FREE Addis Ababa delivery!";
+      } else {
+        progressText.textContent = `Add ${(2000 - subtotal).toLocaleString()} ETB more for FREE delivery`;
+      }
+
+      itemsContainer.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between gap-3 bg-stone-50 p-3 rounded-xl border border-stone-200/70">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">${item.emoji}</span>
+            <div>
+              <h4 class="text-xs font-bold text-stone-900">${item.name}</h4>
+              <p class="text-[11px] text-stone-500">${item.unit} • ${item.price.toLocaleString()} ETB</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 rounded-full bg-white border border-stone-300 text-stone-700 font-bold text-xs">-</button>
+            <span class="text-xs font-extrabold w-4 text-center">${item.qty}</span>
+            <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 rounded-full bg-emerald-700 text-white font-bold text-xs">+</button>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("subtotalText").textContent = `${subtotal.toLocaleString()} ETB`;
+      document.getElementById("deliveryFeeText").textContent = deliveryFee === 0 ? "FREE" : `${deliveryFee} ETB`;
+      document.getElementById("grandTotalText").textContent = `${grandTotal.toLocaleString()} ETB`;
+    }
+
+    function selectPayment(method) {
+      selectedPayment = method;
+      const box = document.getElementById("paymentDetailsBox");
+
+      ["telebirr", "cbebirr", "bank"].forEach(m => {
+        const btn = document.getElementById(`payBtn-${m}`);
+        if (m === method) {
+          btn.className = "pay-option border-2 border-emerald-700 bg-emerald-50 text-emerald-950 rounded-xl p-2.5 text-center transition";
+        } else {
+          btn.className = "pay-option border border-stone-200 bg-white text-stone-700 rounded-xl p-2.5 text-center transition";
+        }
+      });
+
+      if (method === "telebirr") {
+        box.className = "p-4 rounded-2xl bg-sky-50 border border-sky-200 text-xs space-y-1.5 text-sky-950";
+        box.innerHTML = `
+          <div class="font-extrabold text-sky-800 flex items-center justify-between">
+            <span>Telebirr Merchant / Transfer</span>
+            <button type="button" onclick="copyText('0911000000')" class="underline text-[11px]">Copy Number</button>
+          </div>
+          <p>1. Open your <strong>Telebirr SuperApp</strong> or dial <strong>*127#</strong>.</p>
+          <p>2. Send total amount to: <strong>0911-00-00-00</strong> (Asbeza Market).</p>
+          <p>3. Enter the Telebirr Transaction ID below.</p>
+        `;
+      } else if (method === "cbebirr") {
+        box.className = "p-4 rounded-2xl bg-purple-50 border border-purple-200 text-xs space-y-1.5 text-purple-950";
+        box.innerHTML = `
+          <div class="font-extrabold text-purple-900 flex items-center justify-between">
+            <span>CBE Birr Wallet Payment</span>
+            <button type="button" onclick="copyText('0911000000')" class="underline text-[11px]">Copy Number</button>
+          </div>
+          <p>1. Open <strong>CBE Birr App</strong> or dial <strong>*847#</strong>.</p>
+          <p>2. Transfer to Merchant/Wallet: <strong>0911-00-00-00</strong> (Asbeza Market).</p>
+          <p>3. Paste your CBE Birr receipt number below.</p>
+        `;
+      } else {
+        box.className = "p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs space-y-1.5 text-amber-950";
+        box.innerHTML = `
+          <div class="font-extrabold text-amber-900 flex items-center justify-between">
+            <span>Direct Bank Transfer (Asbeza Market PLC)</span>
+            <button type="button" onclick="copyText('1000123456789')" class="underline text-[11px]">Copy CBE</button>
+          </div>
+          <p>• <strong>Commercial Bank of Ethiopia (CBE):</strong> 1000123456789</p>
+          <p>• <strong>Bank of Abyssinia (BOA):</strong> 98765432</p>
+          <p>• <strong>Awash Bank:</strong> 01320123456700</p>
+          <p class="pt-1 text-[11px]">Enter your bank FT / Reference number below after transfer.</p>
+        `;
+      }
+    }
+
+    function submitOrder() {
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const area = document.getElementById("custArea").value;
+      const landmark = document.getElementById("custLandmark").value.trim();
+      const txRef = document.getElementById("txRef").value.trim();
+
+      if (!name || !phone || !txRef) {
+        showToast("Please enter your Name, Phone, and Transaction Ref ID");
+        return;
+      }
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const deliveryFee = subtotal >= 2000 ? 0 : 150;
+      const grandTotal = subtotal + deliveryFee;
+
+      const methodLabels = {
+        telebirr: "Telebirr",
+        cbebirr: "CBE Birr",
+        bank: "Bank Transfer"
+      };
+
+      document.getElementById("cartItemsContainer").innerHTML = "";
+      document.getElementById("checkoutSection").classList.add("hidden");
+      document.getElementById("cartFooter").classList.add("hidden");
+
+      const receipt = document.getElementById("receiptSummary");
+      receipt.innerHTML = `
+        <p><strong>Customer:</strong> ${name} (${phone})</p>
+        <p><strong>Delivery Area:</strong> ${area}${landmark ? " — " + landmark : ""}</p>
+        <p><strong>Payment Method:</strong> ${methodLabels[selectedPayment]}</p>
+        <p><strong>Transaction Ref:</strong> <span class="font-mono font-bold text-emerald-800">${txRef.toUpperCase()}</span></p>
+        <p><strong>Total Paid:</strong> ${grandTotal.toLocaleString()} ETB</p>
+      `;
+
+      document.getElementById("orderSuccessBox").classList.remove("hidden");
+      cart = [];
+      document.getElementById("cartCountBadge").textContent = "0";
+      renderProducts();
+    }
+
+    function resetOrder() {
+      document.getElementById("txRef").value = "";
+      toggleCart(false);
+      renderCart();
+    }
+
+    function toggleCart(open) {
+      const overlay = document.getElementById("cartOverlay");
+      const drawer = document.getElementById("cartDrawer");
+      if (open) {
+        overlay.classList.remove("hidden");
+        drawer.classList.remove("translate-x-full");
+      } else {
+        overlay.classList.add("hidden");
+        drawer.classList.add("translate-x-full");
+      }
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text);
+      showToast(`Copied ${text} to clipboard`);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0");
+      setTimeout(() => toast.classList.add("opacity-0"), 2500);
+    }
+
+    init();
+  </script>
+</body>
+</html>

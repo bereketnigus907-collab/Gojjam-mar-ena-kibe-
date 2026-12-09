@@ -1,142 +1,236 @@
 <!DOCTYPE html>
-<html lang="am/en">
+<html lang="am">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>የጎዣም ቅቤ እና ማር አከፋፋይ </title>
+<title>ጎጃም ቅቤ እና ማር</title>
 
 <style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-html{
-    scroll-behavior:smooth;
+html {
+    scroll-behavior: smooth;
 }
 
-body{
-    font-family:Arial,sans-serif;
-    background:#f5f5f5;
-    color:#333;
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
 }
 
-header{
-    background:#d4a017;
-    color:white;
-    text-align:center;
-    padding:50px 20px;
+header {
+    background: #d4a017;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
 }
 
-header h1{
-    font-size:40px;
+header h1 {
+    font-size: clamp(26px, 5vw, 40px);
 }
 
-header p{
-    margin-top:10px;
+nav {
+    background: #8b5a2b;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
-nav{
-    background:#8b5a2b;
-    text-align:center;
-    padding:15px;
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
 }
 
-nav a{
-    color:white;
-    text-decoration:none;
-    margin:10px;
-    font-weight:bold;
+nav a:hover {
+    color: #ffe9a8;
 }
 
-nav select{
-    padding:8px;
-    border:none;
-    border-radius:5px;
-    margin-left:10px;
+.menu-toggle {
+    display: none;
+    background: #8b5a2b;
+    color: white;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
 }
 
-.hero{
-    text-align:center;
-    padding:60px 20px;
-    background:white;
+.hero {
+    text-align: center;
+    padding: 55px 20px;
+    background: white;
 }
 
-.hero h2{
-    color:#8b5a2b;
-    margin-bottom:15px;
+.hero h2 {
+    color: #8b5a2b;
+    margin-bottom: 10px;
 }
 
-.card{
-    background:white;
-    width:90%;
-    max-width:900px;
-    margin:20px auto;
-    padding:25px;
-    border-radius:10px;
-    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+.card {
+    background: white;
+    width: 92%;
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #0001;
 }
 
-.card h2{
-    color:#8b5a2b;
-    margin-bottom:15px;
+.card h2 {
+    color: #8b5a2b;
+    margin-bottom: 15px;
 }
 
-.product{
-    background:#fff8e1;
-    border-left:5px solid #d4a017;
-    padding:15px;
-    margin-bottom:10px;
-    border-radius:8px;
+.product {
+    background: #fff8e1;
+    border-left: 5px solid #d4a017;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 8px;
 }
 
-.contact-btn{
-    background:#d4a017;
-    color:white;
-    border:none;
-    padding:12px 25px;
-    border-radius:6px;
-    cursor:pointer;
-    font-size:16px;
+.product button {
+    margin-top: 8px;
 }
 
-.contact-btn:hover{
-    background:#b8860b;
+button, input, select, textarea {
+    font: inherit;
 }
 
-footer{
-    background:#8b5a2b;
-    color:white;
-    text-align:center;
-    padding:20px;
-    margin-top:30px;
+button {
+    cursor: pointer;
 }
 
+.btn {
+    background: #d4a017;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 6px;
+    margin: 5px 0;
+}
+
+.btn:hover {
+    background: #b8860b;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    margin: 7px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+label {
+    font-weight: bold;
+}
+
+.total {
+    font-size: 20px;
+    font-weight: bold;
+    color: #8b5a2b;
+    margin: 15px 0;
+}
+
+.notice {
+    background: #fff8e1;
+    padding: 12px;
+    border-radius: 6px;
+    margin: 12px 0;
+}
+
+footer {
+    background: #8b5a2b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+body.dark {
+    background: #202020;
+    color: #eee;
+}
+
+body.dark .card,
+body.dark .hero {
+    background: #303030;
+    color: #eee;
+}
+
+body.dark .product,
+body.dark .notice {
+    background: #45402e;
+}
+
+body.dark input,
+body.dark select,
+body.dark textarea {
+    background: #333;
+    color: white;
+    border-color: #666;
+}
+
+#orderResult {
+    display: none;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .menu-toggle {
+        display: block;
+        margin: 10px auto;
+    }
+
+    nav {
+        display: none;
+        flex-direction: column;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    nav a {
+        padding: 5px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-    <h1>ጎዣም ቅቤ እና ማር </h1>
+    <h1>ጎጃም ቅቤ እና ማር</h1>
     <p id="headerText">
         የጎጃም ንፁህ ማር እና ቅቤ ለመላው ኢትዮጵያ
     </p>
 </header>
 
-<nav>
-    <a href="#home">🏠 Home</a>
-    <a href="#about">ስለ እኛ</a>
-    <a href="#products">ምርቶች</a>
-    <a href="#contact">አድራሻ</a>
+<button class="menu-toggle" onclick="toggleMenu()"
+        aria-label="Toggle menu">☰ Menu</button>
 
-    <select id="language">
-        <option value="am">አማርኛ</option>
-        <option value="en">English</option>
-    </select>
+<nav id="mainNav">
+    <a href="#home" data-am="🏠 መነሻ" data-en="🏠 Home">🏠 መነሻ</a>
+    <a href="#about" data-am="ስለ እኛ" data-en="About Us">ስለ እኛ</a>
+    <a href="#products" data-am="ምርቶች" data-en="Products">ምርቶች</a>
+    <a href="#payment" data-am="ክፍያ" data-en="Payment">ክፍያ</a>
+    <a href="#contact" data-am="አድራሻ" data-en="Contact">አድራሻ</a>
+    <a href="#settings" data-am="ቅንብሮች" data-en="Settings">ቅንብሮች</a>
 </nav>
 
 <section class="hero" id="home">
@@ -146,7 +240,6 @@ footer{
 
 <div class="card" id="about">
     <h2>ስለ እኛ</h2>
-
     <p>
         ተፈጥሮዊ ለዛውን የጠበቀ ንፁህ
         ማር እና ቅቤ በተመጣጣኝ ዋጋ
@@ -155,54 +248,112 @@ footer{
 </div>
 
 <div class="card" id="products">
-
     <h2>ምርቶቻችን</h2>
 
     <div class="product">
         🍯 1 ኪሎ ማር - 800 ብር
+        <br>
+        <button class="btn" onclick="addProduct('honey1')">
+            ወደ ትዕዛዝ ጨምር
+        </button>
     </div>
 
     <div class="product">
         🍯 2 ኪሎ ማር - 1500 ብር
+        <br>
+        <button class="btn" onclick="addProduct('honey2')">
+            ወደ ትዕዛዝ ጨምር
+        </button>
     </div>
 
     <div class="product">
         🧈 1 ኪሎ ቅቤ - 1200 ብር
+        <br>
+        <button class="btn" onclick="addProduct('butter1')">
+            ወደ ትዕዛዝ ጨምር
+        </button>
     </div>
 
     <div class="product">
         🧈 2 ኪሎ ቅቤ - 2300 ብር
+        <br>
+        <button class="btn" onclick="addProduct('butter2')">
+            ወደ ትዕዛዝ ጨምር
+        </button>
     </div>
-</div>
-ማሳሰቢያ የዋጋ ተመኑ ቋሚ አለመሆን በትህትና እናሳውቃለን 
 
+    <p class="notice">
+        ማሳሰቢያ፦ የዋጋ ተመኑ ቋሚ አይደለም።
+        ከመግዛትዎ በፊት ዋጋውን ያረጋግጡ።
+    </p>
+</div>
+
+<div class="card" id="payment">
+    <h2>የትዕዛዝ እና የክፍያ ሂደት</h2>
+
+    <form id="orderForm">
+        <label for="customerName">ሙሉ ስም / Full Name</label>
+        <input id="customerName" required>
+
+        <label for="customerPhone">ስልክ ቁጥር / Phone</label>
+        <input id="customerPhone" type="tel"
+               placeholder="09XXXXXXXX" required>
+
+        <label for="deliveryAddress">የመላኪያ አድራሻ / Delivery Address</label>
+        <textarea id="deliveryAddress" rows="3" required></textarea>
+
+        <label for="productSelect">ምርት / Product</label>
+        <select id="productSelect">
+            <option value="honey1">1 ኪሎ ማር - 800 ብር</option>
+            <option value="honey2">2 ኪሎ ማር - 1500 ብር</option>
+            <option value="butter1">1 ኪሎ ቅቤ - 1200 ብር</option>
+            <option value="butter2">2 ኪሎ ቅቤ - 2300 ብር</option>
+        </select>
+
+        <label for="quantity">ብዛት / Quantity</label>
+        <input id="quantity" type="number" min="1"
+               value="1" required>
+
+        <div class="total">
+            ጠቅላላ ዋጋ / Total:
+            <span id="totalPrice">800</span> ብር
+        </div>
+
+        <label for="paymentMethod">
+            የክፍያ ዘዴ / Payment Method
+        </label>
+
+        <select id="paymentMethod">
+            <option value="telebirr">Telebirr</option>
+            <option value="cbe">CBE Birr</option>
+            <option value="bank">Bank Transfer</option>
+            <option value="cash">Cash on Delivery</option>
+        </select>
+
+        <div class="notice" id="paymentInstructions">
+            Telebirr ክፍያ ለመፈጸም ከንግዱ የክፍያ
+            መመሪያ ያግኙ።
+        </div>
+
+        <button class="btn" type="submit">
+            ትዕዛዝ አረጋግጥ / Confirm Order
+        </button>
+    </form>
+
+    <div id="orderResult" class="notice" aria-live="polite"></div>
 </div>
 
 <div class="card" id="contact">
-
     <h2>አድራሻ</h2>
 
-    <p>
-        <strong>ስልክ:</strong>
-        <br><br>
-
-        <a href="tel:+251986925374">
-            📞 +251 986 925374
-        </a>
-
-        <br><br>
-
-        <a href="tel:+25180538003">
-            📞 +251 805 38003
-        </a>
-    </p>
+    <p><strong>ስልክ:</strong></p>
+    <p><a href="tel:+251986925374">📞 +251 986 925374</a></p>
+    <p><a href="tel:+25180538003">📞 +251 805 38003</a></p>
 
     <br>
 
+    <p><strong>ኢሜይል:</strong></p>
     <p>
-        <strong>ኢሜይል:</strong>
-        <br><br>
-
         <a href="mailto:bereketnigus907@gmail.com">
             📧 bereketnigus907@gmail.com
         </a>
@@ -210,56 +361,158 @@ footer{
 
     <br>
 
-    <p>
-        <strong>አድራሻ:</strong>
-        Addis Ababa, Ethiopia
-    </p>
+    <p><strong>አድራሻ:</strong> Addis Ababa, Ethiopia</p>
 
     <br>
 
     <a href="tel:+251986925374">
-        <button class="contact-btn">
-            አሁኑኑ ይደውሉ
-        </button>
+        <button class="btn">አሁኑኑ ይደውሉ</button>
     </a>
+</div>
 
+<div class="card" id="settings">
+    <h2>ቅንብሮች / Settings</h2>
+
+    <label for="language">ቋንቋ / Language</label>
+    <select id="language">
+        <option value="am">አማርኛ</option>
+        <option value="en">English</option>
+    </select>
+
+    <br>
+
+    <label for="theme">የድረ-ገጽ ቀለም / Theme</label>
+    <select id="theme">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+    </select>
+
+    <p class="notice">
+        ቅንብሮችዎ በዚህ መሣሪያ ላይ ይቀመጣሉ።
+    </p>
 </div>
 
 <footer>
-    © 2019 Gojjam kibe Ena mar | All Rights Reserved
+    © 2019 Gojjam Kibe Ena Mar | All Rights Reserved
 </footer>
 
 <script>
+const products = {
+    honey1: { name: "1 ኪሎ ማር", price: 800 },
+    honey2: { name: "2 ኪሎ ማር", price: 1500 },
+    butter1: { name: "1 ኪሎ ቅቤ", price: 1200 },
+    butter2: { name: "2 ኪሎ ቅቤ", price: 2300 }
+};
 
-document.getElementById("language").addEventListener("change", function(){
+const productSelect = document.getElementById("productSelect");
+const quantityInput = document.getElementById("quantity");
+const totalPrice = document.getElementById("totalPrice");
+const paymentMethod = document.getElementById("paymentMethod");
+const paymentInstructions =
+    document.getElementById("paymentInstructions");
 
-    if(this.value === "en"){
+function calculateTotal() {
+    const product = products[productSelect.value];
+    const quantity = Math.max(1, Number(quantityInput.value) || 1);
 
-        document.getElementById("headerText").innerHTML =
-        "Pure Honey and Butter from Gojjam for All Ethiopia";
+    totalPrice.textContent = (product.price * quantity).toLocaleString();
+}
 
-        document.getElementById("heroTitle").innerHTML =
-        "Natural High Quality Honey and Butter";
+function addProduct(productId) {
+    productSelect.value = productId;
+    quantityInput.value = 1;
+    calculateTotal();
 
-        document.getElementById("heroText").innerHTML =
-        "Directly from Gojjam to You";
+    document.getElementById("payment").scrollIntoView({
+        behavior: "smooth"
+    });
+}
 
-    } else {
+productSelect.addEventListener("change", calculateTotal);
+quantityInput.addEventListener("input", calculateTotal);
 
-        document.getElementById("headerText").innerHTML =
-        "የጎጃም ንፁህ ማር እና ቅቤ ለመላው ኢትዮጵያ";
+paymentMethod.addEventListener("change", function() {
+    const instructions = {
+        telebirr:
+            "Telebirr ክፍያ ለመፈጸም ከንግዱ የክፍያ መመሪያ ያግኙ።",
+        cbe:
+            "CBE Birr ክፍያ ለመፈጸም ከንግዱ የክፍያ መመሪያ ያግኙ።",
+        bank:
+            "የባንክ ክፍያ ዝርዝር ከንግዱ ያግኙ።",
+        cash:
+            "ክፍያውን ምርቱ ሲደርስዎ ይፈጽማሉ።"
+    };
 
-        document.getElementById("heroTitle").innerHTML =!
-        "ተፈጥሯዊ ጥራት ያለው ማር እና ቅቤ";
-
-        document.getElementById("heroText").innerHTML =
-        "ከጎጃም በቀጥታ ወደ እርስዎ";
-    }
-
+    paymentInstructions.textContent = instructions[this.value];
 });
 
+function toggleMenu() {
+    document.getElementById("mainNav").classList.toggle("open");
+}
+
+document.querySelectorAll("#mainNav a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("mainNav").classList.remove("open");
+    });
+});
+
+document.getElementById("theme").addEventListener("change", function() {
+    document.body.classList.toggle("dark", this.value === "dark");
+});
+
+document.getElementById("language").addEventListener("change", function() {
+    const english = this.value === "en";
+
+    document.documentElement.lang = english ? "en" : "am";
+
+    document.getElementById("headerText").textContent = english
+        ? "Pure Honey and Butter from Gojjam for All Ethiopia"
+        : "የጎጃም ንፁህ ማር እና ቅቤ ለመላው ኢትዮጵያ";
+
+    document.getElementById("heroTitle").textContent = english
+        ? "Natural High Quality Honey and Butter"
+        : "ተፈጥሯዊ ጥራት ያለው ማር እና ቅቤ";
+
+    document.getElementById("heroText").textContent = english
+        ? "Directly from Gojjam to You"
+        : "ከጎጃም በቀጥታ ወደ እርስዎ";
+
+    document.querySelectorAll("#mainNav a").forEach(link => {
+        link.textContent = english ? link.dataset.en : link.dataset.am;
+    });
+});
+
+document.getElementById("orderForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const address = document.getElementById("deliveryAddress").value.trim();
+    const product = products[productSelect.value];
+    const quantity = Math.max(1, Number(quantityInput.value) || 1);
+    const method = paymentMethod.options[paymentMethod.selectedIndex].text;
+    const total = product.price * quantity;
+
+    const result = document.getElementById("orderResult");
+
+    result.style.display = "block";
+
+    result.textContent =
+        "ትዕዛዝዎ በዚህ ገጽ ላይ ተዘጋጅቷል። " +
+        "ይህ ገጽ ትዕዛዙን አሁን ወደ ንግዱ አያስተላልፍም። " +
+        "ስም: " + name +
+        " | ስልክ: " + phone +
+        " | አድራሻ: " + address +
+        " | ምርት: " + product.name +
+        " | ብዛት: " + quantity +
+        " | ክፍያ: " + method +
+        " | ጠቅላላ: " + total.toLocaleString() + " ብር";
+
+    result.scrollIntoView({ behavior: "smooth" });
+});
+
+calculateTotal();
 </script>
 
 </body>
 </html>
-
